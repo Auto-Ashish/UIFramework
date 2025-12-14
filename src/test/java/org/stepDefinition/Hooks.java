@@ -1,4 +1,4 @@
-package org.stepDefination;
+package org.stepDefinition;
 
 import com.baseclass.BaseClass;
 import com.utility.ConfigReader;

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Parallel Cucumber Runners"
+       parallel="tests"
+       thread-count="2">
+    <test name="LoginRunner">
+        <classes>
+            <class name="org.runner.TestRunner"/>
+        </classes>
+    </test>
+    <test name="CreateOrderRunner">
+        <classes>
+            <class name="org.runner.FailedRunner"/>
+        </classes>
+    </test>
+</suite>

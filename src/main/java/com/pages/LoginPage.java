@@ -7,6 +7,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 
 import java.util.List;
 
@@ -24,9 +25,10 @@ public class LoginPage {
     private By searchBox = By.xpath("//div[@class='_2SmNnR']/input");
     private By itemList = By.xpath("//div[@class='RG5Slk']");
 
-    public void enterSearch(String text) {
+    public void enterSearch(String text) throws InterruptedException {
         driver.findElement(searchBox).sendKeys(text);
         driver.findElement(searchBox).sendKeys(Keys.ENTER);
+        Thread.sleep(15000);
     }
 
     public void getItemList(){
@@ -34,5 +36,11 @@ public class LoginPage {
         for (WebElement element: list){
             System.out.println(element.getText());
         }
+    }
+
+    public void testActions(){
+
+        Actions actions = new Actions(driver);
+
     }
 }

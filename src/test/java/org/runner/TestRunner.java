@@ -6,6 +6,7 @@ package org.runner;
  * Description: TODO
  */
 
+/*
 
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
@@ -13,7 +14,7 @@ import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        features = "src/test/resources/feature",
+        features = "src/test/resources/feature/login.feature",
 
         glue = {"org/stepDefination"},
 
@@ -28,4 +29,23 @@ import org.junit.runner.RunWith;
 )
 
 public class TestRunner {
+}
+*/
+
+
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.CucumberOptions;
+
+@CucumberOptions(
+        features = "src/test/resources/feature/login.feature",
+        glue = {"org.stepDefinition"},
+        plugin = {
+                "pretty",
+                "html:target/cucumber-report.html",
+                "json:target/cucumber.json"
+        },
+        monochrome = true,
+        tags = "@login"
+)
+public class TestRunner extends AbstractTestNGCucumberTests {
 }

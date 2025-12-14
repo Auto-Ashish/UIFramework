@@ -1,13 +1,20 @@
 package com.baseclass;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+
+import java.io.File;
+import java.io.IOException;
 
 /**
  * Author: Ashish
@@ -56,6 +63,13 @@ public class BaseClass {
 
         // Optional implicit wait
         getDriver().manage().timeouts().implicitlyWait(java.time.Duration.ofSeconds(10));
+    }
+
+    public void getScreenshot() throws IOException {
+
+       File src = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+       File dest = new File("path/screenshot.png");
+        FileUtils.copyFile(src,dest);
     }
 
     /**

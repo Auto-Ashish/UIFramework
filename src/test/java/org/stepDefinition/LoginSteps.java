@@ -1,4 +1,4 @@
-package org.stepDefination;
+package org.stepDefinition;
 
 import com.baseclass.BaseClass;
 import com.pages.LoginPage;
@@ -23,7 +23,7 @@ import io.cucumber.java.en.Then;
     }
 
     @Then("user enters search keyword {string}")
-    public void user_enters_search_keyword(String text) {
+    public void user_enters_search_keyword(String text) throws InterruptedException {
         loginPage.enterSearch(text);
     }
 
